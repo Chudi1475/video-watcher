@@ -762,6 +762,10 @@ class VideoWatcher:
         if self.cfg.end is not None:
             dur = self.cfg.end - (self.cfg.start or 0.0)
             cmd += ["-t", str(dur)]
+        if self.cfg.audio_only or not has_video_stream(src):
+            # Audio input: drop any embedded cover art. ffmpeg would otherwise
+            # pick it up as a video stream and fail to write it into the mp4.
+            cmd += ["-vn"]
         cmd += [str(trimmed)]                      # no -c copy: re-encode for an exact cut
         log("setup", f"trimming to [{self.cfg.start}, {self.cfg.end}] seconds")
         run(cmd)
