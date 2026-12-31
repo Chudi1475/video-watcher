@@ -1160,6 +1160,8 @@ def main(argv: Optional[list[str]] = None) -> None:
         die("--max-frames must be a positive integer")
     if args.max_frames_per_window < 1:
         die("--max-frames-per-window must be a positive integer")
+    if not args.window > 0:
+        die("--window must be a positive number of seconds")
 
     if args.start is not None and args.start < 0:
         die("--start must be >= 0")
